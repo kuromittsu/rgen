@@ -1,4 +1,4 @@
-package main
+package core
 
 import (
 	"math/rand"
@@ -7,30 +7,7 @@ import (
 
 var randomSrc = rand.NewSource(time.Now().UnixNano())
 
-const (
-	SOURCE_LOWERCASE string = "abcdefghijklmnopqrstuvwxyz"
-	SOURCE_UPPERCASE string = "ABCDEFGHIJKLMNOPQRSTUVWXYZ"
-	SOURCE_NUMBER    string = "1234567890"
-)
-
-func getSource(source *selectSource) string {
-
-	output := SOURCE_LOWERCASE
-
-	switch source.Key {
-	case WITH_NUMBER:
-		output += SOURCE_NUMBER
-	case WITH_UPPERCASE:
-		output += SOURCE_UPPERCASE
-	case WITH_UPPERCASE_NUMBER:
-		output += SOURCE_UPPERCASE
-		output += SOURCE_NUMBER
-	}
-
-	return output
-}
-
-func randStringBytesMaskImpr(sourceBytes string, n int) string {
+func RandStringBytesMaskImpr(sourceBytes string, n int) string {
 
 	const (
 		letterIdxBits = 6                    // 6 bits to represent a letter index

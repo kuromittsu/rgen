@@ -1,4 +1,4 @@
-package main
+package input_type
 
 import (
 	"errors"
@@ -7,7 +7,11 @@ import (
 	"github.com/manifoldco/promptui"
 )
 
-func viewInputLength() (string, error) {
+type ItemInputLength struct {
+	Value string
+}
+
+func ViewLengthInput() (*ItemInputLength, error) {
 
 	validate := func(input string) error {
 		if len(input) < 1 {
@@ -29,8 +33,10 @@ func viewInputLength() (string, error) {
 
 	result, err := prompt.Run()
 	if err != nil {
-		return "", err
+		return &ItemInputLength{}, err
 	}
 
-	return result, nil
+	return &ItemInputLength{
+		Value: result,
+	}, nil
 }

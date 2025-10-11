@@ -1,4 +1,4 @@
-package main
+package select_type
 
 import (
 	"strings"
@@ -6,26 +6,26 @@ import (
 	"github.com/manifoldco/promptui"
 )
 
-type selectTypeKey int
-
 const (
-	TYPE_KEY selectTypeKey = iota
+	TYPE_KEY ValueType = iota
 	TYPE_IV
 	TYPE_CUSTOM_LENGTH
 )
 
-type selectType struct {
-	Name string
-	Desc string
-	Key  selectTypeKey
+type ValueType int
+
+type ItemType struct {
+	Name  string
+	Desc  string
+	Value ValueType
 }
 
-func viewSelectType() (*selectType, error) {
+func ViewTypeSelection() (*ItemType, error) {
 
-	types := []selectType{
-		{Name: "Encrypt Key", Desc: "Specially generated for encryption key", Key: TYPE_KEY},
-		{Name: "Encrypt IV", Desc: "Specially generated for initialization vector (iv)", Key: TYPE_IV},
-		{Name: "Custom Length", Desc: "You can input custom length", Key: TYPE_CUSTOM_LENGTH},
+	types := []ItemType{
+		{Name: "Encrypt Key", Desc: "Specially generated for encryption key", Value: TYPE_KEY},
+		{Name: "Encrypt IV", Desc: "Specially generated for initialization vector (iv)", Value: TYPE_IV},
+		{Name: "Custom Length", Desc: "You can input custom length", Value: TYPE_CUSTOM_LENGTH},
 	}
 
 	templates := &promptui.SelectTemplates{

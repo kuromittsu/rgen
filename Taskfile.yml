@@ -1,0 +1,30 @@
+# https://taskfile.dev
+
+version: "3"
+
+vars:
+  GREETING: Hello, World!
+
+tasks:
+  build:
+    aliases: [b]
+    silent: true
+    cmds:
+      - go build -o ./build/rgen.exe ./cmd/rgen/
+  run:
+    aliases: [r]
+    silent: true
+    cmds:
+      - ./build/rgen.exe
+  build_and_run:
+    aliases: [bar]
+    silent: true
+    cmds:
+      - task: b
+      - task: r
+  clean_cache:
+    aliases: [cc]
+    silent: true
+    cmds:
+      - go clean -cache
+
